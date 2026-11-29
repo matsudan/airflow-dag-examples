@@ -91,6 +91,9 @@ dmypy.json
 
 # Airflow
 logs/
+config/airflow.cfg
+# Airflow Variables (copy from *.json.example)
+variables/slack.json
 
 # DS_Store (MacOS)
 .DS_Store

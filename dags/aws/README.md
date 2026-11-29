@@ -17,10 +17,11 @@ The following resources are created when starting LocalStack.
 
 #### Variables
 
-- [aws](../../config/aws.json)
+- [aws](../../variables/aws.json)
 
 ```shell
-docker compose run --rm airflow-cli variables import config/aws.json
+docker compose run --rm -v "$PWD/variables:/opt/airflow/variables:ro" \
+  airflow-cli variables import /opt/airflow/variables/aws.json
 ```
 
 #### Connection

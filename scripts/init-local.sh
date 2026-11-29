@@ -15,9 +15,13 @@ docker compose run --rm airflow-cli connections add \
   aws_default
 
 echo "Adding variables"
-confs=$(ls config/)
-for conf in $confs
+# variables/ is not mounted by docker-compose.yaml, so mount it only for the import.
+# Only *.json is imported. *.json.example files are templates and are skipped.
+for path in variables/*.json
 do
-  echo "${conf}"
-  docker compose run --rm airflow-cli variables import "config/${conf}"
+  [ -e "${path}" ] || continue
+  echo "${path}"
+  docker compose run --rm \
+    -v "${PWD}/variables:/opt/airflow/variables:ro" \
+    airflow-cli variables import "/opt/airflow/${path}"
 done
