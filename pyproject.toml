@@ -1,7 +1,7 @@
 [project]
 name = "airflow-dag-examples"
 version = "0.1.0"
-description = "Airflow dag examples"
+description = "Airflow DAG examples"
 authors = [
     { name = "matsuda", email = "daaamatsun@gmail.com" }
 ]

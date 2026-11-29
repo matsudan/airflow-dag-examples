@@ -1,8 +1,8 @@
 ## SLAs
 ### Requirements
-- [slack Variable](../../variables/slack.json.example) needs to be set to send notifications to your slack channel.
+- The [`slack` Variable](../../variables/slack.json.example) must be set to send notifications to your Slack channel.
   Copy the template, set your webhook URL, and import it.
-  `variables/slack.json` is ignored by git.
+  `variables/slack.json` is ignored by Git.
 
 ```shell
 cp variables/slack.json.example variables/slack.json

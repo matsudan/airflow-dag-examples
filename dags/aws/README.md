@@ -1,6 +1,6 @@
-## Setup for DAGs using AWS Operator/Hook
+## Setup for DAGs that use AWS operators and hooks
 
-- Run [LocalStack](https://github.com/localstack/localstack) with docker
+- Run [LocalStack](https://github.com/localstack/localstack) with Docker
 
 ```shell
 docker compose -f docker-compose.localstack.yaml up -d
@@ -8,7 +8,7 @@ docker compose -f docker-compose.localstack.yaml up -d
 
 ### LocalStack
 
-The following resources are created when starting LocalStack.
+The following resources are created when LocalStack starts.
 
 - S3 bucket name: `sample-bucket`
 - SNS topic name: `sample-topic`
@@ -28,7 +28,7 @@ docker compose run --rm -v "$PWD/variables:/opt/airflow/variables:ro" \
 
 - aws_default
 
-| Command               | Description                                                                                                                                 |
+| Field                 | Value                                                                                                                                       |
 |-----------------------|---------------------------------------------------------------------------------------------------------------------------------------------|
 | Connection Id         | aws_default                                                                                                                                 |
 | Connection Type       | Amazon Web Services                                                                                                                         |

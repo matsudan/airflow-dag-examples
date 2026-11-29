@@ -46,7 +46,7 @@ def post_sla_miss_to_slack(
 ) -> SlackMessageConfig:
     return SlackMessageConfig(
         "#ffa500",
-        f"@channel SLA was missed on {dag.dag_id}.\n",
+        f"@channel SLA missed in DAG {dag.dag_id}.\n",
         f"Task ID: {slas[0].task_id}\nTaskInstance ID: {blocking_tis[0]}\n",
     )
 
@@ -55,10 +55,10 @@ def post_sla_miss_to_slack(
 def post_failure_to_slack(context: dict) -> SlackMessageConfig:
     return SlackMessageConfig(
         "#ff0000",
-        f"@channel Task has failed on {context.get('task_instance').dag_id}.\n",
+        f"@channel A task failed in DAG {context.get('task_instance').dag_id}.\n",
         (
             f"Task ID: {context.get('task').task_id}\n"
-            f"Execution time: {context.get('logical_date')}\n"
+            f"Logical date: {context.get('logical_date')}\n"
             f"Reason: {context.get('reason')}\n"
             f"Log URL: {context.get('task_instance').log_url}\n"
         ),

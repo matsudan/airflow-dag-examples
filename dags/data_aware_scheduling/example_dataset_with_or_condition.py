@@ -30,14 +30,15 @@ with DAG(
     schedule=None,
     tags=["asset"],
 ):
-    # `example_asset1` may be updated by this upstream producer task.
+    # `example_asset1` is updated when this upstream producer task succeeds.
     wait5 = BashOperator(
         task_id="wait5",
         bash_command="sleep 5",
         outlets=[example_asset1],
     )
 
-    # `example_dataset_consumer_with_or_condition` DAG is executed before this `wait15` task is completed.
+    # `example_asset2` is updated when this task succeeds.
+    # The `example_dataset_consumer_with_or_condition` DAG starts before this `wait15` task completes.
     wait15 = BashOperator(
         task_id="wait15",
         bash_command="sleep 15",
@@ -47,7 +48,8 @@ with DAG(
     wait5 >> wait15
 
 
-# This DAG is triggered when `wait5` task of `example_producer` DAG is completed successfully.
+# This DAG is triggered each time the `wait5` or `wait15` task
+# in the `example_dataset_producer_with_or_condition` DAG completes successfully.
 with DAG(
     dag_id="example_dataset_consumer_with_or_condition",
     start_date=pendulum.datetime(2024, 11, 1, tz="UTC"),

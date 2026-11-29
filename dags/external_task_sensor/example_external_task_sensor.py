@@ -32,7 +32,7 @@ with DAG(
     catchup=False,
     tags=["example"],
 ):
-    # ExternalTaskSensor with different schedule interval.
+    # Get the logical date of the latest run of the target DAG, which runs on a different schedule.
     @provide_session
     def _get_logical_date_of_external_dag(logical_date, session):
         dag_last_run = get_last_dagrun(
@@ -43,8 +43,8 @@ with DAG(
     start = EmptyOperator(task_id="start")
     end = EmptyOperator(task_id="end", trigger_rule="none_failed_min_one_success")
     for i in range(6):
-        # A task sensing sleep_no5 task that sleeps for 243 seconds exceeds the sensor timeout,
-        # so the task is soft_fail.
+        # The sensor for `sleep_no5`, which sleeps for 243 seconds, times out
+        # and is skipped because `soft_fail=True`.
         t1 = ExternalTaskSensor(
             task_id=f"sensor_no{i}",
             external_dag_id="example_external_task_sensor_target",

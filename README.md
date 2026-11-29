@@ -1,11 +1,11 @@
 # airflow-dag-examples
 
-This repository has some examples of Airflow DAGs. You can run the DAG examples on your local docker. The guide to quickly start Airflow in Docker can be found [here](https://airflow.apache.org/docs/apache-airflow/stable/howto/docker-compose/index.html).
-The DAG examples can be found in the `dags` directory.
+This repository contains examples of Airflow DAGs. You can run the examples locally with Docker. See [Running Airflow in Docker](https://airflow.apache.org/docs/apache-airflow/stable/howto/docker-compose/index.html) for a quick-start guide.
+The DAG examples are in the `dags` directory.
 
 ## Requirements
 
-* docker
+* Docker
 
 ## Setup
 

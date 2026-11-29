@@ -24,7 +24,7 @@ from airflow.timetables.trigger import CronTriggerTimetable
 with DAG(
     dag_id="example_cron_trigger_timetable",
     start_date=pendulum.datetime(2024, 11, 1, tz="UTC"),
-    schedule=CronTriggerTimetable("15 6 * * *", timezone="UTC"),  # run dag independent of data interval.
+    schedule=CronTriggerTimetable("15 6 * * *", timezone="UTC"),  # Runs the DAG independently of the data interval.
     catchup=False,
     tags=["time_table"],
 ):
@@ -33,7 +33,7 @@ with DAG(
     def print_date(date):
         print("date: ", date)
 
-    # The value of logical_date will be the date of dag execution
+    # `ds` is the logical date, which is the date the DAG runs.
     print_date("{{ ds }}")
 
     @task
@@ -41,5 +41,5 @@ with DAG(
         print("data_interval_start: ", start)
         print("data_interval_end: ", end)
 
-    # The value of data_interval_start and data_interval_end will be the same, which is the date of dag execution
-    print_data_interval("{{ data_interval_start | ds }}", "{{ data_interval_start | ds }}")
+    # The values of data_interval_start and data_interval_end are the same: the date the DAG runs.
+    print_data_interval("{{ data_interval_start | ds }}", "{{ data_interval_end | ds }}")

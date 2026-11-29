@@ -21,7 +21,7 @@ import pendulum
 from airflow.sdk import dag, task
 
 
-# 1. Define a dag using the @dag decorator
+# 1. Define a DAG using the @dag decorator
 @dag(
     schedule=None,
     start_date=pendulum.datetime(2022, 5, 1, tz="UTC"),
@@ -53,7 +53,7 @@ def example_taskflow_api():
 
     @task()
     def load_multiple(multiple_value: int) -> None:
-        print(f"Multiple value is: {multiple_value}")
+        print(f"Product of values is: {multiple_value}")
 
     # 3. Define data (task) dependencies
     land_data = extract()

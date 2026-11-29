@@ -32,7 +32,7 @@ with DAG(
 ) as dag:
     start = EmptyOperator(task_id="start")
 
-    # Define task group
+    # Define a task group
     with TaskGroup(group_id="group1") as tg1:
         task1 = EmptyOperator(task_id="task1")
         task2 = EmptyOperator(task_id="task2")

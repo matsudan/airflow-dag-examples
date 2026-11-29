@@ -35,7 +35,7 @@ with DAG(
     with TaskGroup(group_id="group1") as tg1:
         task1 = EmptyOperator(task_id="task1")
 
-        # Define sub task group
+        # Define a nested task group
         with TaskGroup(group_id="group1_1") as tg1_1:
             task2 = EmptyOperator(task_id="task2")
             task3 = EmptyOperator(task_id="task3")

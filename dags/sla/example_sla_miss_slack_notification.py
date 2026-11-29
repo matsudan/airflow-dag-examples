@@ -31,7 +31,7 @@ from libs.slack import post_sla_miss_to_slack
     tags=["example"],
 )
 def example_sla_miss_slack_notification():
-    # An SLA miss occurs in this `sleep20_sla_miss` task, which is notified to slack.
+    # This `sleep20_sla_miss` task misses its SLA, and the miss is reported to Slack.
     @task(sla=datetime.timedelta(seconds=5))
     def sleep20_sla_miss():
         time.sleep(20)
